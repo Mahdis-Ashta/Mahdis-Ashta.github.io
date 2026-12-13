@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>تشخیص وضعیت جای پارک</title>
+    <script type="module" crossorigin src="/assets/index-kXd7XSVM.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DufdBzOy.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <p class="eyebrow">Parking Detection · Web MVP</p>
+        <h1>تعریف و تشخیص جای پارک</h1>
+        <p class="intro">تصویر پارکینگ را بارگذاری کنید، چهار گوشه هر جای پارک را مشخص کنید و وضعیت آن را با مدل ONNX بررسی کنید. تمام پردازش‌ها در مرورگر انجام می‌شوند.</p>
+      </header>
+
+      <section class="panel">
+        <h2>وضعیت موتور تشخیص</h2>
+        <div class="status-grid">
+          <div class="status-row"><span>تنظیمات مدل</span><strong id="config-status" class="pill pending">در انتظار</strong></div>
+          <div class="status-row"><span>مدل ONNX</span><strong id="model-status" class="pill pending">در انتظار</strong></div>
+          <div class="status-row"><span>Execution Provider</span><strong class="pill">WASM</strong></div>
+        </div>
+        <p id="status" class="message" role="status" aria-live="polite">در حال آماده‌سازی…</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><h2>تست تطابق با مرجع Python</h2><p class="hint">۶ نمونه هندسی و ۴۰ نمونه مدل؛ فقط فایل‌های محلی پروژه خوانده می‌شوند.</p></div>
+        </div>
+        <div class="toolbar actions">
+          <button id="run-parity" type="button" class="secondary" disabled>اجرای تست تطابق</button>
+          <span id="parity-status" class="meta">پس از بارگذاری مدل قابل اجراست.</span>
+        </div>
+        <pre id="parity-output" class="parity-output" aria-live="polite">هنوز تستی اجرا نشده است.</pre>
+      </section>
+
+      <section class="panel">
+        <h2>۱. تصویر یا ویدئوی پارکینگ</h2>
+        <div class="toolbar">
+          <label class="file-button">انتخاب تصویر<input id="image-file" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+          <button id="load-demo" type="button" class="secondary" disabled>بارگذاری تصویر نمونه</button>
+          <span id="image-dimensions" class="meta">تصویری انتخاب نشده</span>
+        </div>
+        <div class="toolbar actions"><label class="file-button">انتخاب ویدئو (حداکثر ۱۰ ثانیه)<input id="video-file" type="file" accept="video/mp4,video/webm,video/*" /></label><button id="start-video" type="button" disabled>شروع پردازش ویدئو</button><button id="pause-video" type="button" class="secondary" disabled>توقف پردازش</button></div>
+        <p id="video-status" class="hint" role="status">ویدئو باید از دوربین ثابت باشد. ابتدا روی اولین فریم ROI تعریف کنید.</p>
+        <video id="parking-video" hidden muted playsinline preload="auto" style="width:100%;max-height:360px;object-fit:contain;margin-top:12px"></video>
+        <p class="hint">ویدئوی بالا پخش اصلی است؛ Canvas پایین آخرین فریم تحلیل‌شده را همراه نتیجه نشان می‌دهد. هنگام پردازش، فریم‌های اضافی رد می‌شوند.</p>
+        <p class="hint">مختصات ROI بر اساس پیکسل‌های تصویر اصلی ذخیره می‌شوند، نه اندازه نمایشی بوم.</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><h2>۲. تعریف محدوده‌های پارکینگ</h2><p class="hint">برای تعریف هر جای پارک، چهار گوشه آن را روی تصویر کلیک کنید. نقاط به‌صورت خودکار مرتب می‌شوند.</p></div>
+          <div class="counter"><strong id="total-count">۰</strong><span>محدوده</span></div>
+        </div>
+        <div class="canvas-wrap" id="canvas-wrap"><canvas id="parking-canvas" aria-label="تصویر پارکینگ و محدوده‌های تعریف‌شده"></canvas><div id="canvas-placeholder" class="canvas-placeholder">ابتدا تصویر پارکینگ را انتخاب کنید.</div></div>
+        <div class="toolbar actions">
+          <button id="undo" type="button" class="secondary" disabled>برگشت آخرین نقطه / محدوده</button>
+          <button id="clear" type="button" class="danger" disabled>پاک‌کردن همه محدوده‌ها</button>
+          <button id="save-rois" type="button" class="secondary" disabled>ذخیره ROIها</button>
+          <button id="load-rois" type="button" class="secondary" disabled>بارگذاری ROIها</button>
+          <input id="roi-file" type="file" accept="application/json,.json" hidden />
+        </div>
+        <div class="roi-list-wrap"><h3>فهرست جای پارک‌ها</h3><ol id="roi-list" class="roi-list"><li class="empty-list">هنوز محدوده‌ای تعریف نشده است.</li></ol></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><h2>۳. تشخیص وضعیت</h2><p class="hint">تمام محدوده‌های معتبر در یک Batch به مدل ارسال می‌شوند.</p></div><div class="counter"><strong id="empty-count">—</strong><span>خالی از <b id="result-total">—</b></span></div></div>
+        <div class="toolbar actions"><button id="run-inference" type="button" disabled>تشخیص وضعیت جای پارک‌ها</button></div>
+        <div class="metrics"><div><span>خالی</span><strong id="empty-metric">—</strong></div><div><span>اشغال‌شده</span><strong id="occupied-metric">—</strong></div><div><span>زمان کل پردازش فریم</span><strong id="latency-metric">—</strong></div><div><span>FPS پردازش فریم کامل</span><strong id="fps-metric">—</strong></div></div>
+        <p class="hint">آستانه اشغال فقط از config.json خوانده می‌شود و در رابط کاربری قابل تغییر نیست.</p>
+      </section>
+
+      <footer>مدل، تصویر و داده‌های ROI در همین مرورگر پردازش می‌شوند؛ هیچ تصویری به سرور خارجی ارسال نمی‌شود.</footer>
+    </main>
+  </body>
+</html>

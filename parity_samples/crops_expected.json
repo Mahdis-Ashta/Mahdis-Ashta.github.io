@@ -1,0 +1,245 @@
+{
+  "note": "crops are BGR PNG 224x224; prob from model.onnx FP32 CPU; threshold 0.25",
+  "items": [
+    {
+      "file": "empty_0000.png",
+      "label": "empty",
+      "prob_occupied": 0.0008997931145131588,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0001.png",
+      "label": "empty",
+      "prob_occupied": 1.6841081418306203e-08,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0002.png",
+      "label": "empty",
+      "prob_occupied": 8.476317816530354e-07,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0003.png",
+      "label": "empty",
+      "prob_occupied": 1.5870925551553228e-07,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0004.png",
+      "label": "empty",
+      "prob_occupied": 9.526047485552969e-12,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0005.png",
+      "label": "empty",
+      "prob_occupied": 8.12191387922212e-07,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0006.png",
+      "label": "empty",
+      "prob_occupied": 1.133249760698618e-08,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0007.png",
+      "label": "empty",
+      "prob_occupied": 0.0007560400408692658,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0008.png",
+      "label": "empty",
+      "prob_occupied": 2.5600154913263395e-05,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0009.png",
+      "label": "empty",
+      "prob_occupied": 5.0943463065777905e-06,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0010.png",
+      "label": "empty",
+      "prob_occupied": 0.00013430073158815503,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0011.png",
+      "label": "empty",
+      "prob_occupied": 2.781688247799341e-11,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0012.png",
+      "label": "empty",
+      "prob_occupied": 0.0007039449410513043,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0013.png",
+      "label": "empty",
+      "prob_occupied": 5.972474809823325e-06,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0014.png",
+      "label": "empty",
+      "prob_occupied": 1.391575223108621e-12,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0015.png",
+      "label": "empty",
+      "prob_occupied": 8.888434877007967e-07,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0016.png",
+      "label": "empty",
+      "prob_occupied": 2.4157959614967695e-06,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0017.png",
+      "label": "empty",
+      "prob_occupied": 5.458618557163675e-10,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0018.png",
+      "label": "empty",
+      "prob_occupied": 5.354670429369435e-05,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "empty_0019.png",
+      "label": "empty",
+      "prob_occupied": 1.939967114594765e-05,
+      "pred_thr_0.25": 0
+    },
+    {
+      "file": "occupied_0150.png",
+      "label": "occupied",
+      "prob_occupied": 1.0,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0151.png",
+      "label": "occupied",
+      "prob_occupied": 0.9999967813491821,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0152.png",
+      "label": "occupied",
+      "prob_occupied": 0.9999998807907104,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0153.png",
+      "label": "occupied",
+      "prob_occupied": 0.9999760389328003,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0154.png",
+      "label": "occupied",
+      "prob_occupied": 0.9989184141159058,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0155.png",
+      "label": "occupied",
+      "prob_occupied": 0.9999982118606567,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0156.png",
+      "label": "occupied",
+      "prob_occupied": 0.997461199760437,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0157.png",
+      "label": "occupied",
+      "prob_occupied": 1.0,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0158.png",
+      "label": "occupied",
+      "prob_occupied": 0.9999997615814209,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0159.png",
+      "label": "occupied",
+      "prob_occupied": 1.0,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0160.png",
+      "label": "occupied",
+      "prob_occupied": 0.9999552965164185,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0161.png",
+      "label": "occupied",
+      "prob_occupied": 0.9858631491661072,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0162.png",
+      "label": "occupied",
+      "prob_occupied": 0.9999344348907471,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0163.png",
+      "label": "occupied",
+      "prob_occupied": 0.9999927282333374,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0164.png",
+      "label": "occupied",
+      "prob_occupied": 0.9998192191123962,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0165.png",
+      "label": "occupied",
+      "prob_occupied": 1.0,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0166.png",
+      "label": "occupied",
+      "prob_occupied": 0.9999943971633911,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0167.png",
+      "label": "occupied",
+      "prob_occupied": 0.9999915361404419,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0168.png",
+      "label": "occupied",
+      "prob_occupied": 0.9998935461044312,
+      "pred_thr_0.25": 1
+    },
+    {
+      "file": "occupied_0169.png",
+      "label": "occupied",
+      "prob_occupied": 1.0,
+      "pred_thr_0.25": 1
+    }
+  ]
+}
